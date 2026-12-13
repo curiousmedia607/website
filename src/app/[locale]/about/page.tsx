@@ -384,7 +384,7 @@ export default function AboutPage() {
           <div className="flex-1 w-full max-w-lg lg:max-w-xl flex flex-col items-center">
             
             {/* Gallery Viewport (Bundle of Cards Stack) */}
-            <div className="relative w-full aspect-[16/10] mb-6 select-none">
+            <div className="relative w-full aspect-[16/10] mb-10 select-none">
               {galleryPhotos.map((photo, i) => {
                 // Calculate the relative index in the stack
                 const relativeIndex = (i - activePhoto + galleryPhotos.length) % galleryPhotos.length;
@@ -863,8 +863,12 @@ export default function AboutPage() {
               return (
                 <motion.div
                   key={idx}
-                  onMouseEnter={() => setFlippedAward(idx)}
-                  onMouseLeave={() => setFlippedAward(null)}
+                  onMouseEnter={() => {
+                    if (window.matchMedia("(hover: hover)").matches) setFlippedAward(idx);
+                  }}
+                  onMouseLeave={() => {
+                    if (window.matchMedia("(hover: hover)").matches) setFlippedAward(null);
+                  }}
                   onClick={() => setFlippedAward(isFlipped ? null : idx)}
                   initial={{ opacity: 0, scale: 0.85 }}
                   whileInView={{ opacity: 1, scale: 1 }}
