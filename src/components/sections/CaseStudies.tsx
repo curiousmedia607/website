@@ -366,7 +366,8 @@ export function CaseStudies({ dict }: { dict: any }) {
                       src={currentImg}
                       alt={campaign.title}
                       className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                      loading="eager"
+                      loading={i < 3 ? "eager" : "lazy"}
+                      decoding="async"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0A1A4E]/95 via-[#0A1A4E]/40 to-transparent" />
                   </div>

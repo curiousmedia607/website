@@ -7,7 +7,6 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import "../globals.css";
 import { locales, Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 
 
 const inter = Inter({
@@ -269,7 +268,6 @@ export default async function LocaleLayout(
             {props.children}
           </main>
           <Footer dict={dict} locale={locale as Locale} />
-          <SpeedInsights />
         </Providers>
       </body>
     </html>

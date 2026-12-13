@@ -112,12 +112,21 @@ export default function AboutPage() {
   const [mounted, setMounted] = useState(false);
   const [activePhoto, setActivePhoto] = useState(0);
   const [scrollPercent, setScrollPercent] = useState(0);
-  const [showAwardImage, setShowAwardImage] = useState(false);
+  const [flippedAward, setFlippedAward] = useState<number | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
   const [autoplayProgress, setAutoplayProgress] = useState(0);
   const timelineRef = useRef<HTMLDivElement>(null);
+
+  const galleryPhotos = [
+    { url: "/images/campaigns/image1.webp" },
+    { url: "/images/campaigns/image2.webp" },
+    { url: "/images/campaigns/image3.webp" },
+    { url: "/images/campaigns/image4.webp" },
+    { url: "/images/campaigns/image5.webp" },
+    { url: "/images/campaigns/image6.webp" },
+  ];
 
   useEffect(() => {
     setMounted(true);
@@ -126,10 +135,10 @@ export default function AboutPage() {
   useEffect(() => {
     if (!mounted) return;
     const timer = setInterval(() => {
-      setActivePhoto((prev) => (prev + 1) % 5);
+      setActivePhoto((prev) => (prev + 1) % galleryPhotos.length);
     }, 4000);
     return () => clearInterval(timer);
-  }, [activePhoto, mounted]);
+  }, [activePhoto, mounted, galleryPhotos.length]);
 
   const journeyTimeline = [
     {
@@ -247,12 +256,39 @@ export default function AboutPage() {
 
   if (!mounted) return null;
 
-  const galleryPhotos = [
-    { url: "/images/campaigns/image1.webp" },
-    { url: "/images/campaigns/image2.webp" },
-    { url: "/images/campaigns/image3.webp" },
-    { url: "/images/campaigns/image4.webp" },
-    { url: "/images/campaigns/image5.webp" },
+  const awards = [
+    {
+      title: isHindi ? "क्योरियस क्रिएटिव अवार्ड्स" : "Kyoorius Creative Awards",
+      year: "2026",
+      subtitle: isHindi ? "सिक्को लीव // सोनी म्यूजिक" : "Sicko Leave // Sony Music",
+      backTitle: isHindi ? "सिक्को लीव कैंपेन" : "Sicko Leave Campaign",
+      backSubtitle: isHindi ? "सोनी म्यूजिक एंटरटेनमेंट" : "Sony Music Entertainment",
+      image: "/images/campaigns/sicko-leave.webp",
+    },
+    {
+      title: isHindi ? "इमर्जिंग डिजिटल एजेंसी ऑफ द ईयर" : "Emerging Digital Agency of the Year",
+      year: "2026",
+      subtitle: isHindi ? "क्यूरियस मीडिया" : "Curious Media",
+      backTitle: isHindi ? "इमर्जिंग डिजिटल एजेंसी ऑफ द ईयर" : "Emerging Digital Agency of the Year",
+      backSubtitle: isHindi ? "क्यूरियस मीडिया" : "Curious Media",
+      image: "/images/awards/emerging-digital-agency-2026.webp",
+    },
+    {
+      title: isHindi ? "बेस्ट यूज़ ऑफ मीम्स इन मार्केटिंग" : "Best Use of Memes in Marketing",
+      year: "2026",
+      subtitle: isHindi ? "टीवीएफ: स्पेस जेन X क्यूरियस मीडिया" : "TVF: Space Gen X Curious Media",
+      backTitle: isHindi ? "बेस्ट यूज़ ऑफ मीम्स इन मार्केटिंग" : "Best Use of Memes in Marketing",
+      backSubtitle: isHindi ? "टीवीएफ: स्पेस जेन X क्यूरियस मीडिया" : "TVF: Space Gen X Curious Media",
+      image: "/images/awards/best-use-of-memes-2026.webp",
+    },
+    {
+      title: isHindi ? "बेस्ट आरओआई-फोकस्ड मार्केटिंग कैंपेन" : "Best ROI-Focused Marketing Campaign",
+      year: "2026",
+      subtitle: isHindi ? "ट्रेविस स्कॉट X क्यूरियस मीडिया" : "Travis Scott X Curious Media",
+      backTitle: isHindi ? "बेस्ट आरओआई-फोकस्ड मार्केटिंग कैंपेन" : "Best ROI-Focused Marketing Campaign",
+      backSubtitle: isHindi ? "ट्रेविस स्कॉट X क्यूरियस मीडिया" : "Travis Scott X Curious Media",
+      image: "/images/awards/best-roi-campaign-2026.webp",
+    },
   ];
 
   const leadership = [
@@ -348,7 +384,7 @@ export default function AboutPage() {
           <div className="flex-1 w-full max-w-lg lg:max-w-xl flex flex-col items-center">
             
             {/* Gallery Viewport (Bundle of Cards Stack) */}
-            <div className="relative w-full aspect-[16/10] mb-8 select-none">
+            <div className="relative w-full aspect-[16/10] mb-6 select-none">
               {galleryPhotos.map((photo, i) => {
                 // Calculate the relative index in the stack
                 const relativeIndex = (i - activePhoto + galleryPhotos.length) % galleryPhotos.length;
@@ -379,7 +415,7 @@ export default function AboutPage() {
                   >
                     <img
                       src={photo.url}
-                      alt="Curious Gallery Stack Item"
+                      alt={`Curious Gallery Stack Item ${i + 1}`}
                       className="w-full h-full object-cover select-none pointer-events-none"
                     />
                     
@@ -388,6 +424,22 @@ export default function AboutPage() {
                   </motion.div>
                 );
               })}
+            </div>
+
+            {/* Stack Navigation Dots */}
+            <div className="flex items-center justify-center gap-2 mt-4">
+              {galleryPhotos.map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setActivePhoto(idx)}
+                  aria-label={`View photo ${idx + 1}`}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    activePhoto === idx
+                      ? "w-7 bg-[#0B2EA8]"
+                      : "w-2 bg-slate-300 hover:bg-[#0B2EA8]/50"
+                  }`}
+                />
+              ))}
             </div>
           </div>
         </div>
@@ -771,15 +823,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ─── RECOGNITIONS FROM THE INDUSTRY (KYOORIUS 2026 SPOTLIGHT AWARD - BLUE TO SKYBLUE GRADIENT BG) ─── */}
+      {/* ─── RECOGNITIONS FROM THE INDUSTRY (4 AWARDS IN ONE LINE - BLUE TO SKYBLUE GRADIENT BG) ─── */}
       <section className="py-20 md:py-24 bg-gradient-to-br from-[#0B2EA8] via-[#0A1A4E] to-sky-900 text-white relative overflow-hidden">
         {/* Gradients */}
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/20 rounded-full blur-[150px] pointer-events-none" />
 
-        <div className="container mx-auto px-4 max-w-6xl relative z-10">
+        <div className="container mx-auto px-4 md:px-8 max-w-[1400px] relative z-10">
           {/* Header */}
-          <div className="max-w-3xl mx-auto text-center mb-12">
+          <div className="max-w-3xl mx-auto text-center mb-14 md:mb-16">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-6 shadow-sm">
               <Award className="w-4 h-4 text-sky-300" />
               <span className="text-xs font-black tracking-[0.25em] uppercase text-sky-300">
@@ -804,73 +856,81 @@ export default function AboutPage() {
             </p>
           </div>
 
-          {/* Awards Badge Circle Grid (Monk-E inspired style, keep one circle for now) */}
-          <div className="flex justify-center items-center">
-            <motion.div
-              onMouseEnter={() => setShowAwardImage(true)}
-              onMouseLeave={() => setShowAwardImage(false)}
-              onClick={() => setShowAwardImage(!showAwardImage)}
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, type: "spring" }}
-              className="relative group cursor-pointer select-none"
-              style={{ perspective: 1000 }}
-            >
-              {/* Outer spinning border ring */}
-              <div className="absolute inset-[-16px] rounded-full border-2 border-dashed border-sky-300/40 group-hover:rotate-180 transition-transform duration-[12000ms] ease-linear" />
-              
-              {/* Inner glowing circle */}
-              <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-sky-400 to-blue-600 blur-2xl opacity-25 group-hover:opacity-45 transition-opacity duration-500" />
-              
-              {/* 3D Flip Container */}
-              <motion.div
-                className="relative w-72 h-72 md:w-80 md:h-80 rounded-full"
-                style={{ transformStyle: "preserve-3d" }}
-                animate={{ rotateY: showAwardImage ? 180 : 0 }}
-                transition={{ duration: 0.6, ease: "easeInOut" }}
-              >
-                {/* Front Side: Kyoorius Text Detail Stamp */}
-                <div 
-                  className="absolute inset-0 rounded-full bg-gradient-to-b from-[#0B2EA8]/80 to-[#0A1A4E]/90 border-2 border-white/20 backdrop-blur-xl shadow-2xl flex flex-col items-center justify-center text-center p-8"
-                  style={{ backfaceVisibility: "hidden" }}
+          {/* Awards Badge Circle Grid — 4 circles in one line on desktop */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-5 xl:gap-7 2xl:gap-8 justify-items-center items-center py-4">
+            {awards.map((award, idx) => {
+              const isFlipped = flippedAward === idx;
+              return (
+                <motion.div
+                  key={idx}
+                  onMouseEnter={() => setFlippedAward(idx)}
+                  onMouseLeave={() => setFlippedAward(null)}
+                  onClick={() => setFlippedAward(isFlipped ? null : idx)}
+                  initial={{ opacity: 0, scale: 0.85 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: idx * 0.1, type: "spring" }}
+                  className="relative group cursor-pointer select-none"
+                  style={{ perspective: 1000 }}
                 >
-                  <Trophy className="w-12 h-12 text-sky-300 mb-4 group-hover:animate-bounce" />
-                  <h4 className="text-xs font-black uppercase tracking-[0.25em] text-sky-400 mb-2">
-                    {isHindi ? "विजेता" : "Winner"}
-                  </h4>
-                  <p className="text-xl md:text-2xl font-black font-heading leading-tight mb-2 uppercase text-white">
-                    {isHindi ? "क्योरियस क्रिएटिव अवार्ड्स" : "Kyoorius Creative Awards"}
-                  </p>
-                  <span className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white to-sky-300 font-heading mb-1">2026</span>
-                  <p className="text-[10px] text-white/70 font-black uppercase tracking-wider">
-                    {isHindi ? "सिक्को लीव // सोनी म्यूजिक" : "Sicko Leave // Sony Music"}
-                  </p>
-                  <span className="absolute bottom-5 text-[8px] font-black uppercase tracking-widest text-sky-300/60 animate-pulse">
-                    {isHindi ? "देखने के लिए होवर या क्लिक करें" : "Hover or Click to View"}
-                  </span>
-                </div>
+                  {/* Outer spinning border ring */}
+                  <div className="absolute inset-[-10px] xl:inset-[-14px] rounded-full border-2 border-dashed border-sky-300/40 group-hover:rotate-180 transition-transform duration-[12000ms] ease-linear" />
+                  
+                  {/* Inner glowing circle */}
+                  <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-sky-400 to-blue-600 blur-2xl opacity-25 group-hover:opacity-45 transition-opacity duration-500" />
+                  
+                  {/* 3D Flip Container */}
+                  <motion.div
+                    className="relative w-64 h-64 sm:w-64 sm:h-64 lg:w-[210px] lg:h-[210px] xl:w-[255px] xl:h-[255px] 2xl:w-[285px] 2xl:h-[285px] rounded-full"
+                    style={{ transformStyle: "preserve-3d" }}
+                    animate={{ rotateY: isFlipped ? 180 : 0 }}
+                    transition={{ duration: 0.6, ease: "easeInOut" }}
+                  >
+                    {/* Front Side: Award Text Detail Stamp */}
+                    <div 
+                      className="absolute inset-0 rounded-full bg-gradient-to-b from-[#0B2EA8]/80 to-[#0A1A4E]/90 border-2 border-white/20 backdrop-blur-xl shadow-2xl flex flex-col items-center justify-center text-center px-5 py-5 lg:px-3.5 lg:py-4 xl:px-5 xl:py-5"
+                      style={{ backfaceVisibility: "hidden" }}
+                    >
+                      <Trophy className="w-7 h-7 lg:w-6 lg:h-6 xl:w-8 xl:h-8 2xl:w-9 2xl:h-9 text-sky-300 mb-1 xl:mb-2 group-hover:animate-bounce shrink-0" />
+                      <h4 className="text-[8.5px] xl:text-[9.5px] 2xl:text-[10px] font-black uppercase tracking-[0.22em] text-sky-400 mb-1">
+                        {isHindi ? "विजेता" : "Winner"}
+                      </h4>
+                      <p className="text-[12.5px] sm:text-[13px] lg:text-[10.5px] xl:text-[12.5px] 2xl:text-[14px] font-black font-heading leading-[1.15] mb-1 uppercase text-white max-w-[92%]">
+                        {award.title}
+                      </p>
+                      <span className="text-2xl sm:text-3xl lg:text-[22px] xl:text-[30px] 2xl:text-[36px] font-black text-transparent bg-clip-text bg-gradient-to-r from-white to-sky-300 font-heading leading-none my-0.5 xl:my-1">
+                        {award.year}
+                      </span>
+                      <p className="text-[9px] sm:text-[9.5px] lg:text-[8px] xl:text-[9.5px] 2xl:text-[10px] text-white/80 font-black uppercase tracking-wider leading-[1.2] max-w-[84%] mt-0.5">
+                        {award.subtitle}
+                      </p>
+                      <span className="mt-1.5 xl:mt-2.5 text-[7px] xl:text-[8px] font-black uppercase tracking-widest text-sky-300/60 animate-pulse">
+                        {isHindi ? "देखने के लिए होवर या क्लिक करें" : "Hover or Click to View"}
+                      </span>
+                    </div>
 
-                {/* Back Side: Poster Image inside Circle */}
-                <div 
-                  className="absolute inset-0 rounded-full overflow-hidden border-2 border-sky-400 shadow-2xl bg-black"
-                  style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
-                >
-                  <img src="/images/campaigns/sicko-leave.webp" alt="Sicko Leave Campaign" className="w-full h-full object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col items-center justify-end pb-8 px-6 text-center">
-                    <h4 className="text-sm font-black uppercase tracking-wider text-white">
-                      {isHindi ? "सिक्को लीव कैंपेन" : "Sicko Leave Campaign"}
-                    </h4>
-                    <p className="text-[9px] font-black uppercase tracking-widest text-sky-300 mt-1">
-                      {isHindi ? "सोनी म्यूजिक एंटरटेनमेंट" : "Sony Music Entertainment"}
-                    </p>
-                    <span className="text-[8px] font-black uppercase tracking-widest text-white/50 mt-3 border border-white/20 rounded-full px-2 py-0.5">
-                      {isHindi ? "वापस पलटने के लिए होवर हटाएं" : "Hover out to flip back"}
-                    </span>
-                  </div>
-                </div>
-              </motion.div>
-            </motion.div>
+                    {/* Back Side: Poster / Award Image inside Circle */}
+                    <div 
+                      className="absolute inset-0 rounded-full overflow-hidden border-2 border-sky-400 shadow-2xl bg-black"
+                      style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
+                    >
+                      <img src={award.image} alt={award.title} className="w-full h-full object-cover object-top" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent flex flex-col items-center justify-end pb-4 xl:pb-6 px-5 text-center">
+                        <h4 className="text-[10px] xl:text-[11px] font-black uppercase tracking-wider text-white leading-tight">
+                          {award.backTitle}
+                        </h4>
+                        <p className="text-[8px] xl:text-[9px] font-black uppercase tracking-widest text-sky-300 mt-1 leading-tight">
+                          {award.backSubtitle}
+                        </p>
+                        <span className="text-[7px] xl:text-[8px] font-black uppercase tracking-widest text-white/50 mt-2 border border-white/20 rounded-full px-2 py-0.5">
+                          {isHindi ? "वापस पलटने के लिए होवर हटाएं" : "Hover out to flip back"}
+                        </span>
+                      </div>
+                    </div>
+                  </motion.div>
+                </motion.div>
+              );
+            })}
           </div>
 
         </div>

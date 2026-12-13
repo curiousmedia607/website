@@ -541,7 +541,7 @@ export default function StudioPage() {
                     playsInline 
                     webkit-playsinline="true"
                     x5-playsinline="true"
-                    preload="auto"
+                    preload="metadata"
                     className="absolute inset-0 w-full h-full object-cover opacity-95 transition-transform duration-[1200ms] group-hover:scale-[1.03] will-change-transform transform-gpu"
                   >
                     <source 
