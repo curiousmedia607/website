@@ -1,0 +1,13 @@
+# Curious Media
+
+> Curious Media is India's leading creator monetization and influencer marketing agency, connecting top brands with leading digital creators to deliver viral campaigns and scalable revenue.
+
+## Main Pages
+- [Home](https://curiousmedia.in/en): Overview of creator monetization, brands, and creative studio.
+- [About Us](https://curiousmedia.in/en/about): Our mission, leadership, and media company vision.
+- [Brands](https://curiousmedia.in/en/brands): Influencer marketing campaigns, brand partnerships, and ROI-driven marketing.
+- [Creators](https://curiousmedia.in/en/creators): Creator monetization, management, and brand collaboration services.
+- [Services](https://curiousmedia.in/en/services): Full suite of influencer marketing, talent management, and content creation services.
+- [Contact](https://curiousmedia.in/en/contact): Get in touch with our team for brand deals and talent representation.
+- [Privacy Policy](https://curiousmedia.in/en/privacy): Privacy policy and data collection terms.
+- [Terms of Service](https://curiousmedia.in/en/terms): User agreement and terms of service.
